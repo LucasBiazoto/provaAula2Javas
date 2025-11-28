@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificação de Usuário</title>
+</head>
+<body>
+
+<script>
+// Entrada de dados
+const idade = Number(prompt("Informe sua idade:"));
+const statusUsuario = prompt("Informe seu status (registrado / não registrado):").toLowerCase();
+
+// Verificação com operador ternário
+const maioridade = idade >= 18 ? "maior de idade" : "menor de idade";
+
+// Exibe a maioridade
+alert(`Você é ${maioridade}.`);
+
+// Switch para tratar o status do usuário
+switch (statusUsuario) {
+    case "registrado":
+        alert("Bem-vindo(a)! Seu registro foi reconhecido.");
+        break;
+
+    case "não registrado":
+    case "nao registrado":
+        alert("Você ainda não é registrado. Complete seu cadastro para continuar.");
+        break;
+
+    default:
+        alert("Status desconhecido. Verifique as informações fornecidas.");
+        break;
+}
+
+// Lógica usando operadores lógicos
+if (idade >= 18 && statusUsuario === "registrado") {
+    alert("✔ Acesso COMPLETO liberado.");
+} else if (idade < 18 || statusUsuario !== "registrado") {
+    alert("⚠ Acesso LIMITADO: requisitos não atendidos.");
+}
+</script>
+
+</body>
+</html>
